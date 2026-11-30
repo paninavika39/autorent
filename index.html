@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Поворот — прокат автомобилей. Сравните машины и тарифы, затем позвоните, чтобы договориться об аренде.">
+  <meta name="description" content="Поворот — аренда Jaguar, BMW M5 и Porsche. Выберите автомобиль для деловой встречи, события или поездки на выходные.">
   <meta name="theme-color" content="#161716">
   <title>Поворот — прокат автомобилей</title>
   <link rel="preload" href="./static/img/city-drive.webp" as="image">
@@ -25,32 +25,35 @@
       <a class="header-phone" href="#contact" data-phone-text>Контакты</a>
     </header>
     <div class="hero-inner wrap">
-      <p class="eyebrow"><span></span> Прокат автомобилей</p>
-      <h1 id="hero-title">Город в вашем<br>ритме<span>.</span></h1>
-      <p class="hero-description">Машина для встреч, выходных и поездок за город. Выберите свою и согласуйте аренду по телефону.</p>
-      <a class="button button-accent" href="#fleet">Выбрать автомобиль</a>
+      <p class="eyebrow"><span></span> Аренда автомобилей</p>
+      <h1 id="hero-title">Поездка<br>с характером<span>.</span></h1>
+      <p class="hero-description">Jaguar, BMW M5 и Porsche для особых событий, деловых встреч и выходных за рулём.</p>
+      <div class="hero-actions">
+        <a class="button button-accent" href="#fleet">Смотреть автопарк</a>
+        <a class="button button-outline" href="#contact">Обсудить аренду</a>
+      </div>
     </div>
   </section>
 
   <main>
-    <section class="offer wrap" aria-labelledby="offer-title">
-      <div class="offer-amount" aria-hidden="true">−10<span>%</span></div>
-      <div class="offer-copy">
-        <h2 id="offer-title">Скидка 10% на первую аренду</h2>
-        <p>Скажите при звонке, что арендуете впервые. Скидка действует на стоимость аренды, залог рассчитывается отдельно.</p>
-      </div>
-      <a class="button offer-button" href="#contact">Уточнить условия</a>
-    </section>
-
     <section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
       <div class="section-heading">
         <h2 id="fleet-title">Автопарк</h2>
-        <p>Выберите класс и сравните тарифы.</p>
+        <p>От спортивного купе до комфортного седана. Тарифы за час и сутки.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Класс автомобиля" hidden></div>
       <p class="catalog-status" id="catalog-status" role="status">Загружаем автопарк…</p>
       <div class="cars" id="cars"></div>
       <noscript><p>Для просмотра автопарка включите JavaScript.</p></noscript>
+    </section>
+
+    <section class="offer wrap" aria-labelledby="offer-title">
+      <div class="offer-amount" aria-hidden="true">−10<span>%</span></div>
+      <div class="offer-copy">
+        <h2 id="offer-title">Бонус на первую аренду</h2>
+        <p>При бронировании скажите, что обращаетесь впервые. Снизим стоимость аренды на 10%. Залог рассчитывается отдельно.</p>
+      </div>
+      <a class="button offer-button" href="#contact">Уточнить условия</a>
     </section>
 
     <section class="rental" id="rental" aria-labelledby="rental-title">
@@ -69,11 +72,11 @@
     </section>
 
     <section class="values wrap" aria-labelledby="values-title">
-      <div><p class="eyebrow">О «Повороте»</p><h2 id="values-title">Ясные условия до поездки</h2></div>
+      <div><p class="eyebrow">О «Повороте»</p><h2 id="values-title">Детали решаем до поездки</h2></div>
       <dl class="value-list">
-        <div><dt>Машина под ваши планы</dt><dd>Седан для встречи, кроссовер для выходных или спорткар для особого случая.</dd></div>
-        <div><dt>Стоимость заранее</dt><dd>При звонке назовём цену на весь срок и объясним, как работает залог.</dd></div>
-        <div><dt>Личный контакт</dt><dd>Один звонок, чтобы уточнить наличие, документы и место выдачи.</dd></div>
+        <div><dt>Подбор под ваши планы</dt><dd>Подскажем, какой автомобиль подойдёт для делового маршрута или поездки вдвоём.</dd></div>
+        <div><dt>Согласованная стоимость</dt><dd>Назовём цену на весь срок и объясним условия залога до встречи.</dd></div>
+        <div><dt>Выдача по договорённости</dt><dd>Заранее согласуем место и время, чтобы вы могли спланировать день.</dd></div>
       </dl>
     </section>
 
@@ -104,10 +107,10 @@
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <div><p class="eyebrow">Контакты</p><h2 id="contact-title">На связи</h2></div>
+      <div><p class="eyebrow">Контакты</p><h2 id="contact-title">Обсудим поездку</h2></div>
       <div class="contact-details">
         <p class="contact-hours">Ежедневно с <time datetime="10:00">10:00</time> до <time datetime="00:00">00:00</time></p>
-        <p>Позвоните, чтобы проверить наличие машины и согласовать место получения.</p>
+        <p>Назовите модель и даты. Уточним доступность и согласуем детали выдачи.</p>
         <div class="contact-actions">
           <a class="button button-accent" data-phone-text hidden></a>
           <a class="button button-outline" id="telegram-link" hidden>Написать в Telegram</a>
