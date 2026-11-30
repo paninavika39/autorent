@@ -240,7 +240,7 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
   letter-spacing: -.025em;
 }
 .review-slide figcaption { margin-top: 1.15rem; color: var(--muted); font-weight: 650; }
-.review-slide figcaption span { padding-inline: .25em; color: var(--metal); }
+.review-slide figcaption strong { display: block; margin-bottom: .15rem; color: var(--ink); font-weight: 800; }
 .review-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--control-line); border-radius: 50%; color: var(--metal-highlight); background: transparent; cursor: pointer; }
 .review-icon:hover { border-color: var(--metal); background: var(--surface-raised); }
 .review-arrow-prev { grid-area: 1 / 1; }
