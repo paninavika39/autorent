@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Поворот — прокат автомобилей. Сравните машины и тарифы, затем позвоните, чтобы договориться об аренде.">
+  <meta name="theme-color" content="#161716">
+  <title>Поворот — прокат автомобилей</title>
+  <link rel="preload" href="./static/img/city-drive.webp" as="image">
+  <link rel="stylesheet" href="./static/css/site.css">
+  <script type="module" src="./static/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#fleet">К автопарку</a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-image"></div>
+    <header class="header wrap">
+      <a class="brand" href="./" aria-label="Поворот — главная"><span class="brand-mark" aria-hidden="true"></span>ПОВОРОТ</a>
+      <nav aria-label="Навигация">
+        <a href="#fleet">Автопарк</a>
+        <a href="#rental">Как арендовать</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a class="header-phone" href="#contact" data-phone-text>Контакты</a>
+    </header>
+    <div class="hero-inner wrap">
+      <p class="eyebrow"><span></span> Прокат автомобилей</p>
+      <h1 id="hero-title">Город в вашем<br>ритме<span>.</span></h1>
+      <p class="hero-description">Машина для встреч, выходных и поездок за город. Выберите свою и согласуйте аренду по телефону.</p>
+      <a class="button button-accent" href="#fleet">Выбрать автомобиль</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
+      <div class="section-heading">
+        <h2 id="fleet-title">Автопарк</h2>
+        <p>Выберите класс и сравните тарифы.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Класс автомобиля" hidden></div>
+      <p class="catalog-status" id="catalog-status" role="status">Загружаем автопарк…</p>
+      <div class="cars" id="cars"></div>
+      <noscript><p>Для просмотра автопарка включите JavaScript.</p></noscript>
+    </section>
+
+    <section class="rental" id="rental" aria-labelledby="rental-title">
+      <div class="wrap rental-inner">
+        <h2 id="rental-title">Как арендовать</h2>
+        <ol class="steps">
+          <li><h3>Выберите машину</h3><p>Сравните класс, характеристики и стоимость в автопарке.</p></li>
+          <li><h3>Позвоните нам</h3><p>Назовите автомобиль и желаемое время. По телефону уточним доступность, залог и документы.</p></li>
+          <li><h3>Договоритесь о выдаче</h3><p>Согласуйте место, время и условия получения автомобиля.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">Контакты</p><h2 id="contact-title">На связи</h2></div>
+      <div class="contact-details">
+        <p>Уточним, какие автомобили свободны на ваши даты, и подскажем условия аренды.</p>
+        <a class="button button-accent" data-phone-text hidden></a>
+        <p class="phone-placeholder" id="phone-placeholder">Номер для звонков появится здесь.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">
+    <a class="brand" href="./" aria-label="Поворот — главная"><span class="brand-mark" aria-hidden="true"></span>ПОВОРОТ</a>
+    <span>Прокат автомобилей</span>
+  </div></footer>
+
+  <template id="car-card">
+    <article class="car">
+      <div class="car-image"><img loading="lazy" decoding="async" alt=""></div>
+      <div class="car-body">
+        <p class="car-category"></p>
+        <h3></h3>
+        <p class="car-description"></p>
+        <ul class="car-specs" aria-label="Характеристики"></ul>
+        <div class="car-bottom">
+          <div><p class="car-price"></p><p class="car-day"></p></div>
+          <a class="button button-outline car-call" hidden>Позвонить</a>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Hyundai Solaris",
+    "category": "Эконом",
+    "photo": "static/img/solaris.webp",
+    "pricePerHour": 450,
+    "pricePerDay": 2500,
+    "transmission": "Автомат",
+    "fuel": "Бензин",
+    "seats": 5,
+    "description": "Компактный седан для повседневных поездок по городу.",
+    "visible": true
+  },
+  {
+    "name": "Toyota Camry",
+    "category": "Комфорт",
+    "photo": "static/img/camry.webp",
+    "pricePerHour": 750,
+    "pricePerDay": 4600,
+    "transmission": "Автомат",
+    "fuel": "Бензин",
+    "seats": 5,
+    "description": "Просторный седан для деловых встреч и долгих поездок.",
+    "visible": true
+  },
+  {
+    "name": "Geely Coolray",
+    "category": "Кроссоверы",
+    "photo": "static/img/coolray.webp",
+    "pricePerHour": 650,
+    "pricePerDay": 3900,
+    "transmission": "Автомат",
+    "fuel": "Бензин",
+    "seats": 5,
+    "description": "Городской кроссовер с высокой посадкой и вместительным багажником.",
+    "visible": true
+  }
+]
