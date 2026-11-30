@@ -174,6 +174,53 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
 .value-list div { border-top: 1px solid var(--line); padding: 1rem 0; }
 .value-list dt { font-weight: 800; font-size: 1.15rem; }
 .value-list dd { margin: .25rem 0 0; color: var(--muted); line-height: 1.6; }
+.reviews {
+  display: grid;
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.reviews-heading h2 { font-size: clamp(2.6rem, 5vw, 4.8rem); }
+.reviews-heading p { margin-top: .65rem; color: var(--muted); }
+.review-panel {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-top-color: var(--control-line);
+  background: linear-gradient(135deg, var(--surface-raised), var(--surface) 72%);
+}
+.review-slides { display: grid; }
+.review-slide { grid-area: 1 / 1; align-self: start; min-width: 0; margin: 0; }
+.review-slide[aria-hidden="true"] { visibility: hidden; }
+.review-slide[aria-hidden="false"] { animation: review-enter .35s ease-out both; }
+@keyframes review-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.review-slide blockquote {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(1.5rem, 2.8vw, 2.55rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.review-slide figcaption { margin-top: 1.15rem; color: var(--muted); font-weight: 650; }
+.review-slide figcaption span { padding-inline: .25em; color: var(--metal); }
+.review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.review-position { color: var(--metal); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.review-buttons .button { color: var(--ink); background: transparent; cursor: pointer; }
+.review-buttons .button:hover { background: var(--surface-raised); }
 .faq { border-block: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-child { border-top: 1px solid var(--line); }
@@ -222,7 +269,7 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
   .hero-inner { margin-top: auto; margin-bottom: 0; padding-block: clamp(2.5rem, 20svh, 9rem) 2.6rem; }
   .hero h1 { font-size: clamp(2.5rem, 13vw, 5.5rem); }
   .hero-description { max-width: 24rem; margin-block: 1rem 1.25rem; }
-  .steps, .values, .faq, .contact { grid-template-columns: 1fr; }
+  .steps, .values, .reviews, .faq, .contact { grid-template-columns: 1fr; }
   .contact-details { justify-self: start; }
   .footer .brand { font-size: 1.1rem; }
 }

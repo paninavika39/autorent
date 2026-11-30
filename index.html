@@ -9,6 +9,7 @@
   <link rel="preload" href="./static/img/city-drive.webp" as="image">
   <link rel="stylesheet" href="./static/css/site.css">
   <script type="module" src="./static/js/site.js"></script>
+  <script type="module" src="./static/js/reviews.js"></script>
 </head>
 <body>
   <a class="skip" href="#fleet">К автопарку</a>
@@ -81,6 +82,37 @@
         <div><dt>Согласованная стоимость</dt><dd>Назовём цену на весь срок и объясним условия залога до встречи.</dd></div>
         <div><dt>Выдача по договорённости</dt><dd>Заранее согласуем место и время, чтобы вы могли спланировать день.</dd></div>
       </dl>
+    </section>
+
+    <section class="reviews wrap" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-heading">
+        <h2 id="reviews-title">Отзывы</h2>
+        <p>Демонстрационные примеры</p>
+      </div>
+      <div class="review-panel">
+        <div class="review-slides" id="review-slides" aria-live="off">
+          <figure class="review-slide">
+            <blockquote>«Брал BMW M5 на день с несколькими встречами в городе. Заранее обсудили сумму и время выдачи. Ключи получил в оговорённое время».</blockquote>
+            <figcaption>BMW M5 <span>·</span> Деловая поездка</figcaption>
+          </figure>
+          <figure class="review-slide" aria-hidden="true">
+            <blockquote>«Выбрали Jaguar на годовщину. Сотрудник объяснил условия и показал машину при выдаче. Успели прокатиться по городу и встретить закат за рулём».</blockquote>
+            <figcaption>Jaguar F-Type R <span>·</span> Поездка вдвоём</figcaption>
+          </figure>
+          <figure class="review-slide" aria-hidden="true">
+            <blockquote>«На выходные нужен был автомобиль за город. Остановились на Porsche. В день возврата позвонили и уточнили, куда удобнее подъехать».</blockquote>
+            <figcaption>Porsche Macan GTS <span>·</span> Выходные за городом</figcaption>
+          </figure>
+        </div>
+        <div class="review-controls" hidden>
+          <span class="review-position" aria-hidden="true"></span>
+          <div class="review-buttons">
+            <button type="button" class="button button-outline" data-review-toggle aria-controls="review-slides">Пауза</button>
+            <button type="button" class="button button-outline" data-review-step="-1" aria-controls="review-slides" aria-label="Предыдущий отзыв">Назад</button>
+            <button type="button" class="button button-outline" data-review-step="1" aria-controls="review-slides" aria-label="Следующий отзыв">Далее</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="faq wrap" id="faq" aria-labelledby="faq-title">
