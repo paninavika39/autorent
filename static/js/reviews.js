@@ -1,79 +1,66 @@
 const reviews = document.querySelector("#reviews");
 const stage = reviews.querySelector(".review-slides");
 const slides = Array.from(stage.querySelectorAll(".review-slide"));
-const controls = reviews.querySelector(".review-controls");
-const toggle = controls.querySelector("[data-review-toggle]");
-const position = controls.querySelector(".review-position");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const timeline = reviews.querySelector(".review-timeline");
+const progress = timeline.querySelector(".review-progress");
+const toggle = timeline.querySelector("[data-review-toggle]");
+const arrows = reviews.querySelectorAll("[data-review-step]");
+const duration = 7000;
 
 let active = 0;
-let playing = !reducedMotion.matches;
-let visible = false;
-let hovered = false;
-let timer;
+let playing = true;
+let animation;
+
+const segments = slides.map(() => {
+  const segment = document.createElement("span");
+  const fill = document.createElement("span");
+  segment.className = "review-progress-segment";
+  fill.className = "review-progress-fill";
+  segment.append(fill);
+  return segment;
+});
 
 function showReview(index) {
+  animation?.cancel();
   slides[active].setAttribute("aria-hidden", "true");
   active = (index + slides.length) % slides.length;
   slides[active].setAttribute("aria-hidden", "false");
-  position.textContent = `${active + 1} / ${slides.length}`;
+  segments.forEach((segment, i) => {
+    segment.dataset.state = i < active ? "done" : i === active ? "active" : "upcoming";
+  });
+  animation = segments[active].firstElementChild.animate(
+    [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+    { duration, fill: "forwards" }
+  );
+  animation.onfinish = () => showReview(active + 1);
+  syncPlayback();
 }
 
-function syncRotation() {
-  clearInterval(timer);
-  toggle.textContent = playing ? "Пауза" : "Автопрокрутка";
+function syncPlayback() {
+  toggle.dataset.playing = String(playing);
   toggle.setAttribute("aria-label", playing ? "Приостановить автопрокрутку" : "Включить автопрокрутку");
   stage.setAttribute("aria-live", playing ? "off" : "polite");
 
-  if (playing && visible && !hovered && !document.hidden) {
-    timer = setInterval(() => showReview(active + 1), 7000);
+  if (playing && !document.hidden) {
+    animation.play();
+  } else {
+    animation.pause();
   }
 }
 
 if (slides.length > 1) {
-  controls.hidden = false;
-  position.textContent = `1 / ${slides.length}`;
+  progress.append(...segments);
+  timeline.hidden = false;
   toggle.addEventListener("click", () => {
     playing = !playing;
-    syncRotation();
+    syncPlayback();
   });
-  for (const button of controls.querySelectorAll("[data-review-step]")) {
+  for (const button of arrows) {
+    button.hidden = false;
     button.addEventListener("click", () => {
-      playing = false;
-      syncRotation();
       showReview(active + Number(button.dataset.reviewStep));
     });
   }
-  reviews.addEventListener("focusin", event => {
-    if (event.target.matches(":focus-visible")) {
-      playing = false;
-      syncRotation();
-    }
-  });
-  reviews.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") {
-      hovered = true;
-      syncRotation();
-    }
-  });
-  reviews.addEventListener("pointerleave", event => {
-    if (event.pointerType === "mouse") {
-      hovered = false;
-      syncRotation();
-    }
-  });
-  reducedMotion.addEventListener("change", event => {
-    if (event.matches) {
-      playing = false;
-      syncRotation();
-    }
-  });
-  document.addEventListener("visibilitychange", syncRotation);
-
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncRotation();
-  }, { threshold: 0.25 });
-  observer.observe(stage);
-  syncRotation();
+  document.addEventListener("visibilitychange", syncPlayback);
+  showReview(0);
 }

@@ -96,27 +96,27 @@
         <p>Демонстрационные примеры</p>
       </div>
       <div class="review-panel">
-        <div class="review-slides" id="review-slides" aria-live="off">
-          <figure class="review-slide">
-            <blockquote>«Брал BMW M5 на день с несколькими встречами в городе. Заранее обсудили сумму и время выдачи. Ключи получил в оговорённое время».</blockquote>
-            <figcaption>BMW M5 <span>·</span> Деловая поездка</figcaption>
-          </figure>
-          <figure class="review-slide" aria-hidden="true">
-            <blockquote>«Выбрали Jaguar на годовщину. Сотрудник объяснил условия и показал машину при выдаче. Успели прокатиться по городу и встретить закат за рулём».</blockquote>
-            <figcaption>Jaguar F-Type R <span>·</span> Поездка вдвоём</figcaption>
-          </figure>
-          <figure class="review-slide" aria-hidden="true">
-            <blockquote>«На выходные нужен был автомобиль за город. Остановились на Porsche. В день возврата позвонили и уточнили, куда удобнее подъехать».</blockquote>
-            <figcaption>Porsche Macan GTS <span>·</span> Выходные за городом</figcaption>
-          </figure>
+        <div class="review-timeline" hidden>
+          <div class="review-progress" aria-hidden="true"></div>
+          <button type="button" class="review-icon review-toggle" data-review-toggle aria-controls="review-slides" aria-label="Приостановить автопрокрутку"></button>
         </div>
-        <div class="review-controls" hidden>
-          <span class="review-position" aria-hidden="true"></span>
-          <div class="review-buttons">
-            <button type="button" class="button button-outline" data-review-toggle aria-controls="review-slides">Пауза</button>
-            <button type="button" class="button button-outline" data-review-step="-1" aria-controls="review-slides" aria-label="Предыдущий отзыв">Назад</button>
-            <button type="button" class="button button-outline" data-review-step="1" aria-controls="review-slides" aria-label="Следующий отзыв">Далее</button>
+        <div class="review-carousel">
+          <button type="button" class="review-icon review-arrow review-arrow-prev" data-review-step="-1" aria-controls="review-slides" aria-label="Предыдущий отзыв" hidden></button>
+          <div class="review-slides" id="review-slides" aria-live="off">
+            <figure class="review-slide">
+              <blockquote>«Брал BMW M5 на день с несколькими встречами в городе. Заранее обсудили сумму и время выдачи. Ключи получил в оговорённое время».</blockquote>
+              <figcaption>BMW M5 <span>·</span> Деловая поездка</figcaption>
+            </figure>
+            <figure class="review-slide" aria-hidden="true">
+              <blockquote>«Выбрали Jaguar на годовщину. Сотрудник объяснил условия и показал машину при выдаче. Успели прокатиться по городу и встретить закат за рулём».</blockquote>
+              <figcaption>Jaguar F-Type R <span>·</span> Поездка вдвоём</figcaption>
+            </figure>
+            <figure class="review-slide" aria-hidden="true">
+              <blockquote>«На выходные нужен был автомобиль за город. Остановились на Porsche. В день возврата позвонили и уточнили, куда удобнее подъехать».</blockquote>
+              <figcaption>Porsche Macan GTS <span>·</span> Выходные за городом</figcaption>
+            </figure>
           </div>
+          <button type="button" class="review-icon review-arrow review-arrow-next" data-review-step="1" aria-controls="review-slides" aria-label="Следующий отзыв" hidden></button>
         </div>
       </div>
     </section>

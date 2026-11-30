@@ -218,7 +218,13 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
   border-top-color: var(--control-line);
   background: linear-gradient(135deg, var(--surface-raised), var(--surface) 72%);
 }
-.review-slides { display: grid; }
+.review-timeline { display: flex; align-items: center; gap: .75rem; margin-bottom: clamp(.85rem, 2vw, 1.5rem); }
+.review-progress { flex: 1; display: flex; gap: .4rem; }
+.review-progress-segment { flex: 1; height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.review-progress-fill { display: block; width: 100%; height: 100%; background: var(--metal); transform: scaleX(0); transform-origin: left center; }
+.review-progress-segment[data-state="done"] .review-progress-fill { transform: none; }
+.review-carousel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(.6rem, 1.8vw, 1.5rem); }
+.review-slides { grid-area: 1 / 2; display: grid; }
 .review-slide { grid-area: 1 / 1; align-self: start; min-width: 0; margin: 0; }
 .review-slide[aria-hidden="true"] { visibility: hidden; }
 .review-slide[aria-hidden="false"] { animation: review-enter .35s ease-out both; }
@@ -235,20 +241,15 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
 }
 .review-slide figcaption { margin-top: 1.15rem; color: var(--muted); font-weight: 650; }
 .review-slide figcaption span { padding-inline: .25em; color: var(--metal); }
-.review-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem 1rem;
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-.review-position { color: var(--metal); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.review-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
-.review-buttons .button { color: var(--ink); background: transparent; cursor: pointer; }
-.review-buttons .button:hover { background: var(--surface-raised); }
+.review-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--control-line); border-radius: 50%; color: var(--metal-highlight); background: transparent; cursor: pointer; }
+.review-icon:hover { border-color: var(--metal); background: var(--surface-raised); }
+.review-arrow-prev { grid-area: 1 / 1; }
+.review-arrow-next { grid-area: 1 / 3; }
+.review-arrow::before { content: ""; width: .65rem; height: .65rem; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-10%) rotate(45deg); }
+.review-arrow-prev::before { transform: translateX(10%) rotate(-135deg); }
+.review-toggle { border-color: transparent; }
+.review-toggle::before { content: ""; width: 10px; height: 13px; border-inline: 2px solid currentColor; }
+.review-toggle[data-playing="false"]::before { width: 0; height: 0; border: 0; border-block: 6px solid transparent; border-left: 9px solid currentColor; }
 .faq { border-block: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-child { border-top: 1px solid var(--line); }
@@ -305,6 +306,10 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
   .offer { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .offer-copy { flex-basis: auto; }
   .hero-actions .button-outline { padding-inline: 1rem; }
+  .review-carousel { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
+  .review-slides { grid-area: 1 / 1 / 2 / -1; }
+  .review-arrow-prev { grid-area: 2 / 1; justify-self: start; }
+  .review-arrow-next { grid-area: 2 / 2; justify-self: end; }
   .contact-actions .button { width: 100%; }
   .quick-contact .button { flex: 1 1 0; min-width: 0; padding-inline: .5rem; font-size: .875rem; }
 }
@@ -315,4 +320,7 @@ h2 { font-family: var(--display-font); font-size: clamp(2.75rem, 5.7vw, 5.35rem)
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .review-progress-fill { transform: none !important; }
+  .review-progress-segment[data-state="active"] .review-progress-fill { background: var(--control-line); }
+  .review-progress-segment[data-state="upcoming"] .review-progress-fill { visibility: hidden; }
 }
