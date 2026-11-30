@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Поворот — аренда Jaguar, BMW M5 и Porsche. Выберите автомобиль для деловой встречи, события или поездки на выходные.">
   <meta name="theme-color" content="#101214">
   <title>Поворот — прокат автомобилей</title>
@@ -12,9 +12,8 @@
 </head>
 <body>
   <a class="skip" href="#fleet">К автопарку</a>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-image"></div>
-    <header class="header wrap">
+  <header class="site-header">
+    <div class="header wrap">
       <a class="brand" href="./" aria-label="Поворот — главная"><span class="brand-mark" aria-hidden="true"></span>ПОВОРОТ</a>
       <nav aria-label="Навигация">
         <a href="#fleet">Автопарк</a>
@@ -22,8 +21,12 @@
         <a href="#faq">FAQ</a>
         <a href="#contact">Контакты</a>
       </nav>
-      <a class="header-phone" href="#contact" data-phone-text>Контакты</a>
-    </header>
+      <a class="header-phone" href="{{headerPhoneHref}}" data-phone-text>{{headerPhoneLabel}}</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-image"></div>
     <div class="hero-inner wrap">
       <p class="eyebrow"><span></span> Аренда автомобилей</p>
       <h1 id="hero-title">Поездка<br>с характером<span>.</span></h1>
@@ -112,18 +115,28 @@
         <p class="contact-hours">Ежедневно с <time datetime="10:00">10:00</time> до <time datetime="00:00">00:00</time></p>
         <p>Назовите модель и даты. Уточним доступность и согласуем детали выдачи.</p>
         <div class="contact-actions">
-          <a class="button button-accent" data-phone-text hidden></a>
-          <a class="button button-outline" id="telegram-link" hidden>Написать в Telegram</a>
+          <a class="button button-accent" href="{{phoneHref}}" data-phone-text{{hidePhone}}>{{phoneLabel}}</a>
+          <a class="button button-outline" id="telegram-link" href="{{telegramHref}}">Написать в Telegram</a>
         </div>
-        <p class="phone-placeholder" id="phone-placeholder">Номер для звонков появится здесь.</p>
+        <p class="phone-placeholder" id="phone-placeholder"{{hidePhonePlaceholder}}>Номер для звонков появится здесь.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer"><div class="wrap">
     <a class="brand" href="./" aria-label="Поворот — главная"><span class="brand-mark" aria-hidden="true"></span>ПОВОРОТ</a>
-    <span>Прокат автомобилей</span>
+    <div class="footer-contacts">
+      <a href="{{phoneHref}}" data-phone-text{{hidePhone}}>{{phoneLabel}}</a>
+      <a href="{{telegramHref}}">Telegram</a>
+    </div>
   </div></footer>
+
+  <nav class="quick-contact" aria-label="Быстрая связь">
+    <div class="quick-contact-inner wrap">
+      <a class="button button-accent" href="{{phoneHref}}" data-phone-text{{hidePhone}}>{{phoneLabel}}</a>
+      <a class="button button-outline" href="{{telegramHref}}">Telegram</a>
+    </div>
+  </nav>
 
   <template id="car-card">
     <article class="car">

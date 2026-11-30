@@ -26,6 +26,20 @@ if (!telegramMatch) {
 }
 const telegram = "https://t.me/" + telegramMatch[1];
 
+const phoneHref = phone ? "tel:" + phone : "#contact";
+const contactFields = {
+  headerPhoneHref: phoneHref,
+  headerPhoneLabel: label || "Контакты",
+  phoneHref,
+  phoneLabel: label,
+  hidePhone: phone ? "" : " hidden",
+  hidePhonePlaceholder: phone ? " hidden" : "",
+  telegramHref: telegram,
+};
+const page = (await text("index.html")).replace(/\{\{(\w+)\}\}/g, (placeholder, key) =>
+  Object.hasOwn(contactFields, key) ? contactFields[key] : placeholder
+);
+
 const catalogText = await text("cars.json");
 const catalog = JSON.parse(catalogText);
 if (!Array.isArray(catalog)) throw new Error("cars.json должен содержать массив автомобилей.");
@@ -64,7 +78,7 @@ for (const [index, car] of catalog.entries()) {
 
 await mkdir(path("dist/"), { recursive: true });
 await cp(path("static/"), path("dist/static/"), { recursive: true });
-await cp(path("index.html"), path("dist/index.html"));
+await writeFile(path("dist/index.html"), page);
 await writeFile(path("dist/cars.json"), catalogText);
 await writeFile(path("dist/contact.json"), JSON.stringify({ phone, label, telegram }));
 await writeFile(path("dist/.nojekyll"), "");

@@ -3,26 +3,25 @@ const filters = document.querySelector("#filters");
 const status = document.querySelector("#catalog-status");
 const cardTemplate = document.querySelector("#car-card");
 const rubles = new Intl.NumberFormat("ru-RU");
-let phone;
+const phoneHref = document.querySelector(".header-phone").getAttribute("href");
+const header = document.querySelector(".site-header");
+const contactBar = document.querySelector(".quick-contact");
+
+function updateFixedOffsets() {
+  const styles = document.documentElement.style;
+  styles.setProperty("--header-height", header.offsetHeight + "px");
+  styles.setProperty("--contact-bar-height", contactBar.offsetHeight + "px");
+}
+
+updateFixedOffsets();
+const fixedBarsObserver = new ResizeObserver(updateFixedOffsets);
+fixedBarsObserver.observe(header);
+fixedBarsObserver.observe(contactBar);
 
 async function loadJson(name) {
   const response = await fetch(new URL("../../" + name, import.meta.url));
   if (!response.ok) throw new Error(name + " — HTTP " + response.status);
   return response.json();
-}
-
-function setPhoneLinks() {
-  for (const link of document.querySelectorAll("[data-phone-text], .car-call")) {
-    if (link.classList.contains("car-call")) {
-      link.hidden = !phone;
-      if (phone) link.href = phone.href;
-    } else if (phone) {
-      link.href = phone.href;
-      link.textContent = phone.label;
-      link.hidden = false;
-    }
-  }
-  document.querySelector("#phone-placeholder").hidden = Boolean(phone);
 }
 
 function createCard(car) {
@@ -57,6 +56,10 @@ function createCard(car) {
 
   const call = fragment.querySelector(".car-call");
   call.setAttribute("aria-label", "Позвонить по поводу " + car.name);
+  if (phoneHref.startsWith("tel:")) {
+    call.href = phoneHref;
+    call.hidden = false;
+  }
   return fragment;
 }
 
@@ -73,7 +76,6 @@ function showCatalog(fleet) {
     for (const button of filters.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button === selectedButton));
     }
-    setPhoneLinks();
   }
 
   const categories = [null, ...new Set(available.map(car => car.category))];
@@ -88,18 +90,6 @@ function showCatalog(fleet) {
   showCars(null, filters.firstElementChild);
   status.textContent = "";
 }
-
-loadJson("contact.json").then(contact => {
-  if (typeof contact.phone === "string" && /^\+[1-9]\d{7,14}$/.test(contact.phone)) {
-    phone = { href: "tel:" + contact.phone, label: contact.label || contact.phone };
-  }
-  if (typeof contact.telegram === "string" && /^https:\/\/t\.me\/[a-z][a-z0-9_]{4,31}$/i.test(contact.telegram)) {
-    const link = document.querySelector("#telegram-link");
-    link.href = contact.telegram;
-    link.hidden = false;
-  }
-  setPhoneLinks();
-}).catch(() => setPhoneLinks());
 
 loadJson("cars.json").then(fleet => {
   const linkedSection = document.getElementById(location.hash.slice(1));
