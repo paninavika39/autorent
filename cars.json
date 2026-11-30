@@ -2,7 +2,8 @@
   {
     "name": "Jaguar F-Type R",
     "category": "Спорткары",
-    "photo": "static/img/jaguar-f-type.webp",
+    "photo": "static/img/jag.webp",
+    "photoFit": "contain",
     "pricePerHour": 4900,
     "pricePerDay": 29500,
     "transmission": "Автомат",
@@ -14,7 +15,8 @@
   {
     "name": "BMW M5",
     "category": "Премиум",
-    "photo": "static/img/bmw-m5.webp",
+    "photo": "static/img/sukbmw.webp",
+    "photoFit": "contain",
     "pricePerHour": 5500,
     "pricePerDay": 34000,
     "transmission": "Автомат",

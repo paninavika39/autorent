@@ -30,6 +30,7 @@ function createCard(car) {
   const image = fragment.querySelector("img");
   image.src = new URL(car.photo, document.baseURI);
   image.alt = car.name;
+  image.classList.toggle("car-photo-contained", car.photoFit === "contain");
   fragment.querySelector("h3").textContent = car.name;
   fragment.querySelector(".car-category").textContent = car.category;
 
