@@ -19,6 +19,7 @@
       <nav aria-label="Навигация">
         <a href="#fleet">Автопарк</a>
         <a href="#rental">Как арендовать</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Контакты</a>
       </nav>
       <a class="header-phone" href="#contact" data-phone-text>Контакты</a>
@@ -32,6 +33,15 @@
   </section>
 
   <main>
+    <section class="offer wrap" aria-labelledby="offer-title">
+      <div class="offer-amount" aria-hidden="true">−10<span>%</span></div>
+      <div class="offer-copy">
+        <h2 id="offer-title">Скидка 10% на первую аренду</h2>
+        <p>Скажите при звонке, что арендуете впервые. Скидка действует на стоимость аренды, залог рассчитывается отдельно.</p>
+      </div>
+      <a class="button offer-button" href="#contact">Уточнить условия</a>
+    </section>
+
     <section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
       <div class="section-heading">
         <h2 id="fleet-title">Автопарк</h2>
@@ -47,17 +57,57 @@
       <div class="wrap rental-inner">
         <h2 id="rental-title">Как арендовать</h2>
         <ol class="steps">
-          <li><h3>Выберите машину</h3><p>Сравните класс, характеристики и стоимость в автопарке.</p></li>
-          <li><h3>Позвоните нам</h3><p>Назовите автомобиль и желаемое время. По телефону уточним доступность, залог и документы.</p></li>
-          <li><h3>Договоритесь о выдаче</h3><p>Согласуйте место, время и условия получения автомобиля.</p></li>
+          <li><h3>Выберите машину и даты</h3><p>Посмотрите автопарк и решите, на сколько часов или суток нужна машина.</p></li>
+          <li><h3>Подтвердите условия</h3><p>Позвоните нам. Проверим, свободна ли машина, и согласуем стоимость, залог и время выдачи.</p></li>
+          <li><h3>Получите ключи</h3><p>Возьмите паспорт и водительское удостоверение. При выдаче осмотрим машину вместе и подпишем договор.</p></li>
         </ol>
+        <div class="agreement" aria-labelledby="agreement-title">
+          <h3 id="agreement-title">Что будет в договоре</h3>
+          <p>В договоре фиксируем автомобиль, срок аренды, стоимость и залог, если он предусмотрен. До выезда согласуем пробег, правила пользования и возврата, а состояние машины отметим при передаче.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="values wrap" aria-labelledby="values-title">
+      <div><p class="eyebrow">О «Повороте»</p><h2 id="values-title">Ясные условия до поездки</h2></div>
+      <dl class="value-list">
+        <div><dt>Машина под ваши планы</dt><dd>Седан для встречи, кроссовер для выходных или спорткар для особого случая.</dd></div>
+        <div><dt>Стоимость заранее</dt><dd>При звонке назовём цену на весь срок и объясним, как работает залог.</dd></div>
+        <div><dt>Личный контакт</dt><dd>Один звонок, чтобы уточнить наличие, документы и место выдачи.</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq-items">
+        <details>
+          <summary>Какие документы взять с собой?</summary>
+          <p>Возьмите паспорт и действующее водительское удостоверение. Требования к возрасту и стажу уточните по телефону для выбранной модели.</p>
+        </details>
+        <details>
+          <summary>Можно взять машину на несколько часов?</summary>
+          <p>Почасовые тарифы указаны в карточках. Позвоните, чтобы узнать минимальный срок для выбранной машины и стоимость на нужное время.</p>
+        </details>
+        <details>
+          <summary>Нужен ли залог?</summary>
+          <p>Это зависит от автомобиля и условий аренды. Сумму и порядок возврата залога согласуем заранее и зафиксируем в договоре.</p>
+        </details>
+        <details>
+          <summary>Как получить скидку 10%?</summary>
+          <p>При первом звонке скажите, что это ваша первая аренда. Рассчитаем стоимость поездки со скидкой. На залог она не распространяется.</p>
+        </details>
+        <details>
+          <summary>Можно ли продлить аренду?</summary>
+          <p>Позвоните до окончания срока. Если на автомобиль нет следующей брони, согласуем новое время возврата и стоимость продления.</p>
+        </details>
       </div>
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div><p class="eyebrow">Контакты</p><h2 id="contact-title">На связи</h2></div>
       <div class="contact-details">
-        <p>Уточним, какие автомобили свободны на ваши даты, и подскажем условия аренды.</p>
+        <p class="contact-hours">Ежедневно с <time datetime="10:00">10:00</time> до <time datetime="00:00">00:00</time></p>
+        <p>Позвоните, чтобы проверить наличие машины и согласовать место получения.</p>
         <a class="button button-accent" data-phone-text hidden></a>
         <p class="phone-placeholder" id="phone-placeholder">Номер для звонков появится здесь.</p>
       </div>

@@ -1,5 +1,41 @@
 [
   {
+    "name": "Jaguar F-Type R",
+    "category": "Спорткары",
+    "photo": "static/img/jaguar-f-type.webp",
+    "pricePerHour": 4900,
+    "pricePerDay": 29500,
+    "transmission": "Автомат",
+    "fuel": "Бензин",
+    "seats": 2,
+    "description": "Двухместное купе с V8 для поездки вдвоём или особого случая.",
+    "visible": true
+  },
+  {
+    "name": "BMW M5",
+    "category": "Премиум",
+    "photo": "static/img/bmw-m5.webp",
+    "pricePerHour": 5500,
+    "pricePerDay": 34000,
+    "transmission": "Автомат",
+    "fuel": "Бензин",
+    "seats": 5,
+    "description": "Спортивный седан с полным приводом и просторным салоном.",
+    "visible": true
+  },
+  {
+    "name": "Porsche Macan GTS",
+    "category": "Кроссоверы",
+    "photo": "static/img/porsche-macan.webp",
+    "pricePerHour": 3900,
+    "pricePerDay": 24000,
+    "transmission": "Автомат",
+    "fuel": "Бензин",
+    "seats": 5,
+    "description": "Кроссовер с полным приводом для города и поездок на выходные.",
+    "visible": true
+  },
+  {
     "name": "Hyundai Solaris",
     "category": "Эконом",
     "photo": "static/img/solaris.webp",
