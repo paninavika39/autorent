@@ -12,10 +12,10 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 
-const label = (process.env.RENTAL_PHONE || env.RENTAL_PHONE || "").trim();
+const label = process.env.RENTAL_PHONE?.trim() || env.RENTAL_PHONE?.trim() || "8 800 000 00 00";
 const digits = label.replace(/[\s()-]/g, "");
 const phone = /^8\d{10}$/.test(digits) ? "+7" + digits.slice(1) : digits;
-if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) {
+if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
   throw new Error("Укажите RENTAL_PHONE с международным кодом (+) или начальной цифрой 8 для российского номера.");
 }
 
@@ -26,14 +26,10 @@ if (!telegramMatch) {
 }
 const telegram = "https://t.me/" + telegramMatch[1];
 
-const phoneHref = phone ? "tel:" + phone : "#contact";
 const contactFields = {
-  headerPhoneHref: phoneHref,
-  headerPhoneLabel: label || "Контакты",
-  phoneHref,
+  headerPhoneLabel: label,
+  phoneHref: "tel:" + phone,
   phoneLabel: label,
-  hidePhone: phone ? "" : " hidden",
-  hidePhonePlaceholder: phone ? " hidden" : "",
   telegramHref: telegram,
 };
 const page = (await text("index.html")).replace(/\{\{(\w+)\}\}/g, (placeholder, key) =>
