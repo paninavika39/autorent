@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Вход · {{ rental_site.name }}{% endblock %}
+{% block description %}Войдите в личный кабинет, чтобы забронировать автомобиль и проверить статус аренды.{% endblock %}
+{% block head %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{% static 'css/account.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="account-auth">
+  <div class="container account-auth__layout">
+    <div class="account-auth__intro">
+      <p class="eyebrow">Личный кабинет</p>
+      <h1>Войдите<br> в аккаунт</h1>
+      <p>Здесь можно оформить бронь, проверить её статус и посмотреть детали поездки.</p>
+      {% if rental_site.phone and rental_site.phone_href %}
+        <p class="account-auth__support">Поможем с арендой <a href="{{ rental_site.phone_href }}">{{ rental_site.phone }}</a></p>
+      {% endif %}
+    </div>
+    <div class="account-auth__card">
+      <h2>Вход по электронной почте</h2>
+      {% include "rental/includes/auth_form.html" with submit_label="Войти" %}
+      <p class="account-auth__switch">Первый раз здесь? <a href="{% url 'rental:register' %}{% if next %}?next={{ next|urlencode:"" }}{% endif %}">Создать аккаунт</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ rental_site.name }}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    #header {
+      background: #181a1c;
+      color: #f5f5ef;
+    }
+    #site-name,
+    #site-name a:link,
+    #site-name a:visited {
+      color: #eafa3a;
+      font-weight: 700;
+    }
+    #header a:focus-visible,
+    #header button:focus-visible {
+      outline: 2px solid #eafa3a;
+      outline-offset: 4px;
+    }
+  </style>
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name"><a href="{% url 'admin:index' %}">{{ rental_site.name }} · Управление арендой</a></div>
+  {% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

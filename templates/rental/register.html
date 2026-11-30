@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Регистрация · {{ rental_site.name }}{% endblock %}
+{% block description %}Создайте личный кабинет для бронирования автомобиля.{% endblock %}
+{% block head %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{% static 'css/account.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="account-auth">
+  <div class="container account-auth__layout">
+    <div class="account-auth__intro">
+      <p class="eyebrow">Личный кабинет</p>
+      <h1>Создайте<br> аккаунт</h1>
+      <p>Укажите контактные данные, чтобы мы могли связаться с вами по поводу бронирования.</p>
+      {% if rental_site.phone and rental_site.phone_href %}
+        <p class="account-auth__support">Поможем с арендой <a href="{{ rental_site.phone_href }}">{{ rental_site.phone }}</a></p>
+      {% endif %}
+    </div>
+    <div class="account-auth__card">
+      <h2>Регистрация</h2>
+      {% if rental_site.privacy_url %}
+        <p class="account-auth__policy">Как мы используем контактные данные, описано в <a href="{{ rental_site.privacy_url }}" target="_blank" rel="noopener">политике конфиденциальности<span class="account-visually-hidden"> (откроется в новой вкладке)</span></a>.</p>
+      {% endif %}
+      {% include "rental/includes/auth_form.html" with submit_label="Создать аккаунт" %}
+      <p class="account-auth__switch">Уже есть аккаунт? <a href="{% url 'rental:login' %}{% if next %}?next={{ next|urlencode:"" }}{% endif %}">Войти</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

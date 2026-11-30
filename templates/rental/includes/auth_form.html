@@ -1,0 +1,18 @@
+<form class="account-form" method="post">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  {% if form.non_field_errors %}
+    <div class="account-form__errors" role="alert">{{ form.non_field_errors }}</div>
+  {% endif %}
+  {% for field in form.visible_fields %}
+    <div class="account-field{% if field.errors %} account-field--invalid{% endif %}">
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.help_text %}
+        <div class="account-field__hint" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>
+      {% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  <button type="submit" class="button button--primary account-form__submit">{{ submit_label }}</button>
+</form>

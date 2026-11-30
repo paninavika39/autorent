@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена — {{ rental_site.name }}{% endblock %}
+
+{% block content %}
+<section class="container info-page">
+  <h1>Страница не найдена</h1>
+  <p>Проверьте адрес или выберите автомобиль из каталога.</p>
+  <p><a href="{% url 'rental:home' %}#catalog">К каталогу</a></p>
+</section>
+{% endblock %}
