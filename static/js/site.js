@@ -100,6 +100,16 @@ loadJson("contact.json").then(contact => {
   setPhoneLinks();
 }).catch(() => setPhoneLinks());
 
-loadJson("cars.json").then(showCatalog).catch(() => {
+loadJson("cars.json").then(fleet => {
+  const linkedSection = document.getElementById(location.hash.slice(1));
+  const previousTop = linkedSection?.getBoundingClientRect().top;
+  showCatalog(fleet);
+
+  // Keep the linked section visible when the catalog loads above it.
+  if (previousTop >= -1 && previousTop < innerHeight) {
+    const newTop = linkedSection.getBoundingClientRect().top;
+    if (newTop >= innerHeight) window.scrollBy(0, newTop - previousTop);
+  }
+}).catch(() => {
   status.textContent = "Не удалось загрузить автопарк. Обновите страницу, чтобы попробовать снова.";
 });
