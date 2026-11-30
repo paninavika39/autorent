@@ -13,9 +13,10 @@ try {
 }
 
 const label = (process.env.RENTAL_PHONE || env.RENTAL_PHONE || "").trim();
-const phone = label.replace(/[\s()-]/g, "");
+const digits = label.replace(/[\s()-]/g, "");
+const phone = /^8\d{10}$/.test(digits) ? "+7" + digits.slice(1) : digits;
 if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) {
-  throw new Error("Укажите RENTAL_PHONE в международном формате, начиная с +.");
+  throw new Error("Укажите RENTAL_PHONE с международным кодом (+) или начальной цифрой 8 для российского номера.");
 }
 
 const catalogText = await text("cars.json");
