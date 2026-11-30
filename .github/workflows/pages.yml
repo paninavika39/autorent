@@ -28,6 +28,7 @@ jobs:
       - run: node scripts/build.mjs
         env:
           RENTAL_PHONE: ${{ vars.RENTAL_PHONE }}
+          RENTAL_TELEGRAM: ${{ vars.RENTAL_TELEGRAM }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

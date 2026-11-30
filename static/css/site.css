@@ -159,7 +159,9 @@ h2 { font-size: clamp(2.75rem, 5.7vw, 5.6rem); letter-spacing: -.075em; line-hei
 .contact-details { justify-self: end; max-width: 27rem; }
 .contact-details p { color: var(--muted); line-height: 1.6; }
 .contact-details .contact-hours { margin-bottom: .45rem; color: var(--ink); font-size: 1.2rem; font-weight: 800; }
-.contact-details .button, .phone-placeholder { margin-top: 1rem; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .65rem; }
+.contact-actions:has(a:not([hidden])), .phone-placeholder { margin-top: 1rem; }
+.contact-actions .button { min-height: 55px; }
 .footer { border-top: 1px solid var(--line); }
 .footer .wrap { padding-block: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; }
 .footer .brand { color: var(--ink); }

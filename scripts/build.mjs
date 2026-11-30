@@ -19,6 +19,13 @@ if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) {
   throw new Error("Укажите RENTAL_PHONE с международным кодом (+) или начальной цифрой 8 для российского номера.");
 }
 
+const telegramContact = (process.env.RENTAL_TELEGRAM || env.RENTAL_TELEGRAM || "username").trim();
+const telegramMatch = /^(?:@|(?:https:\/\/)?t\.me\/)?([a-z][a-z0-9_]{4,31})\/?$/i.exec(telegramContact);
+if (!telegramMatch) {
+  throw new Error("Укажите RENTAL_TELEGRAM в формате @username или https://t.me/username.");
+}
+const telegram = "https://t.me/" + telegramMatch[1];
+
 const catalogText = await text("cars.json");
 const catalog = JSON.parse(catalogText);
 if (!Array.isArray(catalog)) throw new Error("cars.json должен содержать массив автомобилей.");
@@ -59,6 +66,6 @@ await mkdir(path("dist/"), { recursive: true });
 await cp(path("static/"), path("dist/static/"), { recursive: true });
 await cp(path("index.html"), path("dist/index.html"));
 await writeFile(path("dist/cars.json"), catalogText);
-await writeFile(path("dist/contact.json"), JSON.stringify({ phone, label }));
+await writeFile(path("dist/contact.json"), JSON.stringify({ phone, label, telegram }));
 await writeFile(path("dist/.nojekyll"), "");
 console.log("Лендинг собран в dist/");

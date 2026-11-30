@@ -92,6 +92,11 @@ loadJson("contact.json").then(contact => {
   if (typeof contact.phone === "string" && /^\+[1-9]\d{7,14}$/.test(contact.phone)) {
     phone = { href: "tel:" + contact.phone, label: contact.label || contact.phone };
   }
+  if (typeof contact.telegram === "string" && /^https:\/\/t\.me\/[a-z][a-z0-9_]{4,31}$/i.test(contact.telegram)) {
+    const link = document.querySelector("#telegram-link");
+    link.href = contact.telegram;
+    link.hidden = false;
+  }
   setPhoneLinks();
 }).catch(() => setPhoneLinks());
 
