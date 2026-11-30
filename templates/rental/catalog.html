@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ catalog_heading }} — {{ rental_site.name }}{% endblock %}
+{% block description %}Автопарк {{ rental_site.name }}. Выберите класс, проверьте наличие автомобилей на нужные даты и забронируйте машину онлайн.{% endblock %}
+
+{% block content %}
+  <section class="container catalog-page" aria-labelledby="catalog-title">
+    <header class="catalog-intro">
+      <p class="eyebrow">Прокат автомобилей{% if rental_site.city %} <span aria-hidden="true">/</span> {{ rental_site.city }}{% endif %}</p>
+      <h1 id="catalog-title">{{ catalog_heading }}</h1>
+      <p>Укажите даты получения и возврата, чтобы проверить, какие машины свободны.</p>
+    </header>
+    {% url 'rental:catalog' as listing_url %}
+    {% include "rental/includes/catalog_listing.html" with catalog_page=True listing_url=listing_url listing_fragment="" %}
+  </section>
+{% endblock %}

@@ -1,3 +1,4 @@
+from datetime import timedelta
 from urllib.parse import urlencode
 
 from django.contrib import messages
@@ -21,10 +22,10 @@ from .models import Booking, Car, User
 from .services import change_booking_status, create_booking
 
 
-@require_safe
-def home(request):
-    filter_form = CatalogueFilterForm(request.GET or None)
+def _catalog_context(query):
+    filter_form = CatalogueFilterForm(query or None)
     cars = Car.objects.filter(is_active=True)
+    active_category = ""
     booking_query = ""
     if filter_form.is_bound:
         filter_form.is_valid()
@@ -38,15 +39,28 @@ def home(request):
             cars = cars.filter(~Exists(overlapping))
             booking_query = urlencode({"start_date": start_date, "end_date": end_date})
 
-    return render(
-        request,
-        "rental/home.html",
-        {
-            "cars": cars,
-            "filter_form": filter_form,
-            "booking_query": booking_query,
-        },
-    )
+    categories = Car.Category.choices
+    today = filter_form.today
+    return {
+        "cars": cars,
+        "filter_form": filter_form,
+        "booking_query": booking_query,
+        "active_category": active_category,
+        "categories": categories,
+        "catalog_heading": dict(categories).get(active_category, "Автопарк"),
+        "today": today,
+        "today_query": urlencode({"start_date": today, "end_date": today + timedelta(days=1)}),
+    }
+
+
+@require_safe
+def home(request):
+    return render(request, "rental/home.html", _catalog_context(request.GET))
+
+
+@require_safe
+def catalog(request):
+    return render(request, "rental/catalog.html", _catalog_context(request.GET))
 
 
 @require_http_methods(["GET", "HEAD", "POST"])

@@ -20,7 +20,7 @@
         <span>{{ rental_site.name }}</span>
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="{% if request.resolver_match.url_name != 'home' %}{{ home_url }}{% endif %}#catalog">Автопарк</a>
+        <a href="{% url 'rental:catalog' %}"{% if request.resolver_match.url_name == 'catalog' %} aria-current="page"{% endif %}>Автопарк</a>
         <a href="{% if request.resolver_match.url_name != 'home' %}{{ home_url }}{% endif %}#conditions">Условия аренды</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -63,6 +63,7 @@
         <p>Аренда автомобилей{% if rental_site.city %} · {{ rental_site.city }}{% endif %}</p>
       </div>
       <address class="footer-contact">
+        <p class="footer-contact-label">Связаться с прокатом</p>
         {% if rental_site.phone and rental_site.phone_href %}
           <a class="footer-phone" href="{{ rental_site.phone_href }}">{{ rental_site.phone }}</a>
         {% endif %}
@@ -79,7 +80,8 @@
         {% if rental_site.hours %}<span>{{ rental_site.hours }}</span>{% endif %}
       </address>
       <div class="footer-links">
-        <a href="{{ home_url }}#catalog">Автопарк</a>
+        <a href="{% url 'rental:catalog' %}">Автопарк</a>
+        <a href="{{ home_url }}#rental-process">Как проходит аренда</a>
         <a href="{{ home_url }}#conditions">Условия аренды</a>
         {% if rental_site.privacy_url %}
           <a href="{{ rental_site.privacy_url }}">Политика конфиденциальности</a>

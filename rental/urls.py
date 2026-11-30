@@ -7,6 +7,7 @@ app_name = "rental"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("catalog/", views.catalog, name="catalog"),
     path("cars/<slug:slug>/", views.car_detail, name="car_detail"),
     path("login/", views.RentalLoginView.as_view(), name="login"),
     path("register/", views.RegisterView.as_view(), name="register"),

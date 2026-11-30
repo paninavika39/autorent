@@ -7,7 +7,7 @@
 {% block content %}
   <div class="container detail-page">
     <nav class="breadcrumbs" aria-label="Положение на сайте">
-      <a href="{% url 'rental:home' %}#catalog">Автопарк</a><span aria-hidden="true">/</span><span aria-current="page">{{ car.name }}</span>
+      <a href="{% url 'rental:catalog' %}{% if days %}?start_date={{ form.start_date.value|urlencode }}&amp;end_date={{ form.end_date.value|urlencode }}{% endif %}">Автопарк</a><span aria-hidden="true">/</span><span aria-current="page">{{ car.name }}</span>
     </nav>
 
     <div class="detail-grid">
