@@ -6,6 +6,15 @@ const rubles = new Intl.NumberFormat("ru-RU");
 const phoneHref = document.querySelector(".header-phone").getAttribute("href");
 const header = document.querySelector(".site-header");
 const contactBar = document.querySelector(".quick-contact");
+const hero = document.querySelector(".hero");
+let headlightTimer;
+
+hero.addEventListener("click", event => {
+  if (event.target.closest("a")) return;
+  clearTimeout(headlightTimer);
+  hero.classList.add("is-lighting");
+  headlightTimer = setTimeout(() => hero.classList.remove("is-lighting"), 850);
+});
 
 function updateFixedOffsets() {
   const styles = document.documentElement.style;
