@@ -29,6 +29,7 @@ jobs:
         env:
           RENTAL_PHONE: ${{ vars.RENTAL_PHONE }}
           RENTAL_TELEGRAM: ${{ vars.RENTAL_TELEGRAM }}
+          RENTAL_WHATSAPP: ${{ vars.RENTAL_WHATSAPP }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

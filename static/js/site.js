@@ -3,14 +3,13 @@ const filters = document.querySelector("#filters");
 const status = document.querySelector("#catalog-status");
 const cardTemplate = document.querySelector("#car-card");
 const rubles = new Intl.NumberFormat("ru-RU");
-const phoneHref = document.querySelector(".header-phone").getAttribute("href");
 const header = document.querySelector(".site-header");
 const contactBar = document.querySelector(".quick-contact");
 const hero = document.querySelector(".hero");
 let headlightTimer;
 
 hero.addEventListener("click", event => {
-  if (event.target.closest("a")) return;
+  if (event.target.closest("a, button:not(.hero-lights-trigger)")) return;
   clearTimeout(headlightTimer);
   hero.classList.add("is-lighting");
   headlightTimer = setTimeout(() => hero.classList.remove("is-lighting"), 850);
@@ -38,37 +37,16 @@ function createCard(car) {
   const image = fragment.querySelector("img");
   image.src = new URL(car.photo, document.baseURI);
   image.alt = car.name;
-  image.classList.toggle("car-photo-contained", car.photoFit === "contain");
+  if (car.photoFit === "contain") {
+    const backdrop = image.cloneNode();
+    backdrop.alt = "";
+    backdrop.className = "car-photo-backdrop";
+    image.before(backdrop);
+    image.classList.add("car-photo-contained");
+  }
   fragment.querySelector("h3").textContent = car.name;
-  fragment.querySelector(".car-category").textContent = car.category;
-
-  const description = fragment.querySelector(".car-description");
-  description.textContent = car.description ?? "";
-  description.hidden = !car.description;
-
-  const specs = fragment.querySelector(".car-specs");
-  const details = [car.transmission, car.fuel, car.seats && "Мест: " + car.seats].filter(Boolean);
-  for (const detail of details) {
-    const item = document.createElement("li");
-    item.textContent = detail;
-    specs.append(item);
-  }
-
-  const hourly = fragment.querySelector(".car-price");
-  const unit = document.createElement("span");
-  unit.textContent = " / час";
-  hourly.append(rubles.format(car.pricePerHour) + " ₽ ", unit);
-
-  const daily = fragment.querySelector(".car-day");
-  daily.hidden = car.pricePerDay == null;
-  if (car.pricePerDay != null) daily.textContent = rubles.format(car.pricePerDay) + " ₽ / сутки";
-
-  const call = fragment.querySelector(".car-call");
-  call.setAttribute("aria-label", "Позвонить по поводу " + car.name);
-  if (phoneHref.startsWith("tel:")) {
-    call.href = phoneHref;
-    call.hidden = false;
-  }
+  fragment.querySelector(".car-price strong").textContent = rubles.format(car.pricePerDay ?? car.pricePerHour) + " ₽";
+  fragment.querySelector(".car-price span").textContent = car.pricePerDay == null ? "в час" : "за сутки";
   return fragment;
 }
 
@@ -112,4 +90,56 @@ loadJson("cars.json").then(fleet => {
   }
 }).catch(() => {
   status.textContent = "Не удалось загрузить автопарк. Обновите страницу, чтобы попробовать снова.";
+});
+
+const requestDialog = document.querySelector("#request-dialog");
+const requestForm = requestDialog.querySelector(".request-form");
+const feedback = requestForm.querySelector(".request-feedback");
+const success = requestDialog.querySelector(".request-success");
+const submitRequest = requestForm.querySelector('button[type="submit"]');
+let requestKey;
+
+for (const trigger of document.querySelectorAll("[data-request-open]")) {
+  trigger.addEventListener("click", () => {
+    if (!success.hidden) {
+      requestForm.hidden = false;
+      success.hidden = true;
+    }
+    requestDialog.showModal();
+    if (!requestForm.hidden) requestForm.elements.name.focus();
+  });
+}
+
+requestDialog.addEventListener("click", event => {
+  if (event.target === requestDialog) requestDialog.close();
+});
+
+requestForm.addEventListener("input", () => { requestKey = undefined; });
+
+requestForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  submitRequest.disabled = true;
+  feedback.hidden = true;
+  try {
+    requestKey ??= Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+    const body = new URLSearchParams(new FormData(requestForm));
+    body.set("requestKey", requestKey);
+    const response = await fetch(requestForm.action, { method: "POST", body });
+    const result = await response.json();
+    if (!response.ok) {
+      feedback.textContent = result.error;
+      feedback.hidden = false;
+      return;
+    }
+    requestForm.reset();
+    requestKey = undefined;
+    requestForm.hidden = true;
+    success.hidden = false;
+    if (requestDialog.open) success.focus();
+  } catch {
+    feedback.textContent = "Не удалось отправить заявку. Попробуйте ещё раз.";
+    feedback.hidden = false;
+  } finally {
+    submitRequest.disabled = false;
+  }
 });

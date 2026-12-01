@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 dist/
+data/
 .venv/
 __pycache__/
 *.py[cod]
