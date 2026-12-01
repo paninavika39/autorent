@@ -1,0 +1,11 @@
+{
+  "name": "awa-autorent",
+  "private": true,
+  "engines": {
+    "node": ">=22.20.0 <23"
+  },
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

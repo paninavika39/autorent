@@ -11,17 +11,28 @@ import { normalizePhone, readText, renderSite, root, setting } from "./site-conf
 const username = setting("ADMIN_LOGIN").trim() || "admin";
 const password = setting("ADMIN_PASSWORD");
 if (password.length < 12 || password.length > 1024 || username.length > 128) {
-  throw new Error("Укажите ADMIN_LOGIN и собственный ADMIN_PASSWORD длиной от 12 до 1024 символов в .env.");
+  throw new Error("Задайте ADMIN_PASSWORD длиной от 12 до 1024 символов в окружении или в .env.");
 }
 
-const publicOrigin = setting("PUBLIC_ORIGIN").trim().replace(/\/$/, "");
-if (publicOrigin && (!publicOrigin.startsWith("https://") || new URL(publicOrigin).origin !== publicOrigin)) {
+const onRailway = Boolean(process.env.RAILWAY_ENVIRONMENT_ID);
+const railwayDomain = onRailway ? process.env.RAILWAY_PUBLIC_DOMAIN : "";
+const publicOrigin = (setting("PUBLIC_ORIGIN").trim() || (railwayDomain ? "https://" + railwayDomain : "")).replace(/\/$/, "");
+if (onRailway && !publicOrigin) {
+  throw new Error("Добавьте публичный домен Railway или задайте PUBLIC_ORIGIN.");
+}
+if (publicOrigin && (!publicOrigin.startsWith("https://") || URL.parse(publicOrigin)?.origin !== publicOrigin)) {
   throw new Error("PUBLIC_ORIGIN должен быть внешним HTTPS-адресом без пути.");
 }
+const volumeMount = onRailway ? process.env.RAILWAY_VOLUME_MOUNT_PATH : "";
+if (onRailway && !volumeMount) {
+  throw new Error("Подключите том Railway для каталога и заявок.");
+}
 const port = Number(setting("PORT") || 3000);
-const host = setting("HOST") || "127.0.0.1";
+const host = setting("HOST") || (onRailway ? "0.0.0.0" : "127.0.0.1");
 const page = await renderSite({ requests: true });
-const databasePath = setting("AWA_DB_PATH") || fileURLToPath(new URL("data/awa.sqlite3", root));
+const databasePath = setting("AWA_DB_PATH") || (volumeMount
+  ? resolve(volumeMount, "awa.sqlite3")
+  : fileURLToPath(new URL("data/awa.sqlite3", root)));
 if (databasePath !== ":memory:") await mkdir(dirname(resolve(databasePath)), { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(databasePath);
 db.exec(`
@@ -129,8 +140,9 @@ cleanup.unref();
 function clientAddress(req) {
   const address = req.socket.remoteAddress;
   const proxyIp = req.headers["x-real-ip"];
-  return publicOrigin && host === "127.0.0.1" && address === host && typeof proxyIp === "string" && isIP(proxyIp)
-    ? proxyIp : address;
+  const localProxy = publicOrigin && host === "127.0.0.1" && address === host;
+  const railwayProxy = onRailway && req.headers["x-railway-edge"] && req.headers["x-forwarded-proto"] === "https";
+  return (localProxy || railwayProxy) && typeof proxyIp === "string" && isIP(proxyIp) ? proxyIp : address;
 }
 
 function limited(store, key, max, lifetime) {
