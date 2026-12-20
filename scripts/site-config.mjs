@@ -11,51 +11,145 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 
-export function setting(name) {
-  return process.env[name] || fileEnv[name] || "";
+function setting(name) {
+  return (process.env[name] ?? fileEnv[name] ?? "").trim();
 }
 
-export function normalizePhone(label) {
-  const digits = label.trim().replace(/[\s()-]/g, "");
-  const phone = /^8\d{10}$/.test(digits) ? "+7" + digits.slice(1) : digits;
+function normalizePhone(label) {
+  const digits = label.replace(/[\s()-]/g, "");
+  const phone = /^[78]\d{10}$/.test(digits) ? "+7" + digits.slice(1) : digits;
   return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : "";
 }
 
-export function escapeHtml(value) {
+function escapeHtml(value) {
   const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   return String(value ?? "").replace(/[&<>"']/g, character => entities[character]);
 }
 
-export function getContacts() {
-  const label = setting("RENTAL_PHONE").trim() || "8 800 000 00 00";
-  const phone = normalizePhone(label);
-  if (!phone) throw new Error("Укажите RENTAL_PHONE с международным кодом или начальной цифрой 8 для российского номера.");
+export function getPublicSiteUrl() {
+  const value = setting("PUBLIC_SITE_URL");
+  if (!value) return null;
 
-  const telegramContact = setting("RENTAL_TELEGRAM").trim() || "username";
-  const telegramMatch = /^(?:@|(?:https:\/\/)?t\.me\/)?([a-z][a-z0-9_]{4,31})\/?$/i.exec(telegramContact);
-  if (!telegramMatch) throw new Error("Укажите RENTAL_TELEGRAM в формате @username или https://t.me/username.");
-
-  const whatsappContact = setting("RENTAL_WHATSAPP").trim();
-  const whatsappMatch = /^(?:https:\/\/)?wa\.me\/([1-9]\d{7,14})\/?$/i.exec(whatsappContact);
-  const whatsappPhone = whatsappMatch ? "+" + whatsappMatch[1] : normalizePhone(whatsappContact) || phone;
-  if (whatsappContact && !whatsappMatch && !normalizePhone(whatsappContact)) {
-    throw new Error("Укажите RENTAL_WHATSAPP с международным кодом или ссылкой https://wa.me/.");
+  const url = URL.parse(value);
+  if (!/^https:\/\/[^/]/i.test(value) || /[\\?#\s]/.test(value) || !url?.hostname || url.username || url.password) {
+    throw new Error("Укажите PUBLIC_SITE_URL как полный HTTPS-адрес сайта без параметров, фрагмента и данных входа.");
   }
-
-  return { phone, label, telegram: "https://t.me/" + telegramMatch[1], whatsapp: "https://wa.me/" + whatsappPhone.slice(1) };
+  if (!url.pathname.endsWith("/")) url.pathname += "/";
+  return url;
 }
 
-export async function renderSite({ requests = false } = {}) {
-  const { phone, label, telegram, whatsapp } = getContacts();
-  const fields = {
-    phoneHref: "tel:" + phone,
-    phoneLabel: label,
-    telegramHref: telegram,
-    whatsappHref: whatsapp,
-    requestFormHidden: requests ? "" : "hidden",
-    requestContactsHidden: requests ? "hidden" : "",
+export function searchFiles(siteUrl) {
+  const files = { "robots.txt": "User-agent: *\nAllow: /\n" };
+  if (siteUrl) {
+    files["robots.txt"] += `\nSitemap: ${new URL("sitemap.xml", siteUrl).href}\n`;
+    files["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${escapeHtml(siteUrl.href)}</loc></url>
+</urlset>
+`;
+  }
+  return files;
+}
+
+const pageTitle = "Трансфер с водителем в Томске — AWA";
+const pageDescription = "AWA — трансфер с водителем в Томске. Встреча в аэропорту и поездки на свадьбы, деловые события и другие мероприятия. Заказ по телефону или в Telegram.";
+
+function renderSeo(siteUrl, phone, telegramHref) {
+  const organization = { "@type": "Organization", name: "AWA" };
+  if (phone) organization.telephone = phone;
+  if (telegramHref) organization.sameAs = [telegramHref];
+
+  const service = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Трансфер с водителем в Томске",
+    description: pageDescription,
+    serviceType: ["Трансфер в аэропорт", "Автомобиль с водителем для мероприятий"],
+    areaServed: { "@type": "City", name: "Томск" },
+    provider: organization,
   };
-  return (await readText("index.html")).replace(/\{\{(\w+)\}\}/g, (placeholder, key) =>
-    Object.hasOwn(fields, key) ? escapeHtml(fields[key]) : placeholder
-  );
+  const tags = [
+    '<meta property="og:type" content="website">',
+    '<meta property="og:locale" content="ru_RU">',
+    '<meta property="og:site_name" content="AWA">',
+    `<meta property="og:title" content="${escapeHtml(pageTitle)}">`,
+    `<meta property="og:description" content="${escapeHtml(pageDescription)}">`,
+  ];
+  if (siteUrl) {
+    const image = new URL("static/img/city-drive.webp", siteUrl).href;
+    service.url = organization.url = siteUrl.href;
+    service.image = image;
+    tags.push(
+      `<link rel="canonical" href="${escapeHtml(siteUrl.href)}">`,
+      `<meta property="og:url" content="${escapeHtml(siteUrl.href)}">`,
+      `<meta property="og:image" content="${escapeHtml(image)}">`,
+    );
+  }
+  tags.push(`<script type="application/ld+json">${JSON.stringify(service).replaceAll("<", "\\u003c")}</script>`);
+  return tags.join("\n  ");
+}
+
+function renderCatalog(catalog, contactsHidden) {
+  const visibleCars = catalog.filter(car => car.visible !== false);
+  if (!visibleCars.length) return '<p class="catalog-status">Сейчас в каталоге нет автомобилей.</p>';
+
+  return visibleCars.map(car => {
+    const name = escapeHtml(car.name);
+    const category = escapeHtml(car.category);
+    const image = escapeHtml(car.photo);
+    const contain = car.photoFit === "contain";
+    const backdrop = contain ? `<img class="car-photo-backdrop" src="${image}" loading="lazy" decoding="async" alt="">` : "";
+    const imageClass = contain ? ' class="car-photo-contained"' : "";
+    return `<article class="car" data-category="${category}">
+          <div class="car-image">${backdrop}<img${imageClass} src="${image}" loading="lazy" decoding="async" alt="${name}"></div>
+          <div class="car-body">
+            <div><p class="car-category">${category}</p><h3>${name}</h3></div>
+            <a class="car-contact" href="#contact" aria-label="Узнать цену поездки на ${name}"${contactsHidden ? " hidden" : ""}>Узнать цену</a>
+          </div>
+        </article>`;
+  }).join("\n        ");
+}
+
+export async function renderSite({ requireContacts, catalog, siteUrl }) {
+  const phoneLabel = setting("RENTAL_PHONE");
+  const phone = normalizePhone(phoneLabel);
+  if (phoneLabel && !phone) {
+    throw new Error("Укажите RENTAL_PHONE в международном формате или в российском формате с начальной цифрой 8.");
+  }
+  const telegramContact = setting("RENTAL_TELEGRAM");
+  const telegramMatch = /^(?:@|(?:https:\/\/)?t\.me\/)?([a-z][a-z0-9_]{4,31})\/?$/i.exec(telegramContact);
+  if (telegramContact && !telegramMatch) {
+    throw new Error("Укажите RENTAL_TELEGRAM как @account_name или https://t.me/account_name.");
+  }
+
+  // Ignore the sample contacts published by older builds.
+  const telegramUsername = telegramMatch?.[1];
+  const phoneHref = phone && phone !== "+78000000000" ? `tel:${phone}` : "";
+  const telegramHref = telegramUsername && telegramUsername.toLowerCase() !== "username"
+    ? `https://t.me/${telegramUsername}`
+    : "";
+  if (requireContacts && (!phoneHref || !telegramHref)) {
+    throw new Error("Для публикации задайте рабочие контакты в RENTAL_PHONE и RENTAL_TELEGRAM.");
+  }
+
+  const contactsHidden = phoneHref || telegramHref ? "" : "hidden";
+  const fields = {
+    pageTitle,
+    pageDescription,
+    phoneHref,
+    phoneLabel: phoneHref ? phoneLabel : "",
+    telegramHref,
+    phoneHidden: phoneHref ? "" : "hidden",
+    telegramHidden: telegramHref ? "" : "hidden",
+    contactsHidden,
+  };
+  const markup = {
+    seoHead: renderSeo(siteUrl, phoneHref ? phone : "", telegramHref),
+    catalogCards: renderCatalog(catalog, contactsHidden),
+  };
+  return (await readText("index.html")).replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (Object.hasOwn(markup, key)) return markup[key];
+    if (!Object.hasOwn(fields, key)) throw new Error(`Неизвестный параметр в index.html — ${key}.`);
+    return escapeHtml(fields[key]);
+  });
 }

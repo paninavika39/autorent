@@ -25,11 +25,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/build.mjs
+      - name: Build site
+        run: npm run build -- --require-contacts
         env:
           RENTAL_PHONE: ${{ vars.RENTAL_PHONE }}
           RENTAL_TELEGRAM: ${{ vars.RENTAL_TELEGRAM }}
-          RENTAL_WHATSAPP: ${{ vars.RENTAL_WHATSAPP }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

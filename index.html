@@ -3,120 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="AWA — прокат автомобилей. Выберите автомобиль для деловой встречи, события или поездки на выходные.">
+  <meta name="description" content="{{pageDescription}}">
   <meta name="theme-color" content="#101214">
-  <title>AWA — прокат автомобилей</title>
+  <title>{{pageTitle}}</title>
+  {{seoHead}}
   <link rel="preload" href="./static/img/city-drive.webp" as="image">
-  <link rel="stylesheet" href="./static/css/site.css?v=4">
-  <script type="module" src="./static/js/site.js?v=3"></script>
-  <script type="module" src="./static/js/reviews.js"></script>
+  <link rel="stylesheet" href="./static/css/site.css?v=5">
+  <script type="module" src="./static/js/site.js?v=4"></script>
 </head>
 <body>
-  <a class="skip" href="#fleet">К автопарку</a>
+  <a class="skip" href="#main-content">К содержанию</a>
   <header class="site-header">
     <div class="header wrap">
       <a class="brand" href="./" aria-label="AWA — главная"><span class="brand-mark" aria-hidden="true"></span>AWA</a>
       <nav aria-label="Навигация">
+        <a href="#services">Услуги</a>
         <a href="#fleet">Автопарк</a>
-        <a href="#rental">Аренда</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Контакты</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contact" {{contactsHidden}}>Контакты</a>
       </nav>
-      <a class="header-phone" href="{{phoneHref}}">{{phoneLabel}}</a>
+      <a class="header-phone" href="{{phoneHref}}" {{phoneHidden}}>{{phoneLabel}}</a>
     </div>
   </header>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-image" aria-hidden="true">
-      <div class="hero-photo">
-        <span class="headlight headlight-near"></span>
-        <span class="headlight headlight-far"></span>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true">
+        <div class="hero-photo">
+          <span class="headlight headlight-near"></span>
+          <span class="headlight headlight-far"></span>
+        </div>
       </div>
-    </div>
-    <button class="hero-lights-trigger" type="button" aria-label="Подмигнуть фарами"></button>
-    <div class="hero-inner wrap">
-      <p class="eyebrow"><span></span> Аренда автомобилей</p>
-      <h1 id="hero-title">Поездка<br>с характером<span>.</span></h1>
-      <p class="hero-description">Автомобили для особых событий, деловых встреч и выходных за рулём.</p>
-      <div class="hero-actions">
-        <a class="button button-accent" href="#fleet">Смотреть автопарк</a>
-        <button class="button button-outline" type="button" data-request-open>Оставить заявку</button>
+      <button class="hero-lights-trigger" type="button" aria-label="Подмигнуть фарами"></button>
+      <div class="hero-inner wrap">
+        <p class="eyebrow"><span aria-hidden="true"></span> Аэропорт и мероприятия</p>
+        <h1 id="hero-title">Трансфер<br>с водителем <span class="hero-city">в Томске.</span></h1>
+        <p class="hero-description">Встретим в аэропорту и отвезём по нужному адресу. Подберём автомобиль для свадьбы, делового события или другого мероприятия.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="{{telegramHref}}" {{telegramHidden}}>Написать в Telegram</a>
+          <a class="button button-outline" href="#fleet">Смотреть автопарк</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main>
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap services-inner">
+        <h2 id="services-title">Куда поедем</h2>
+        <div class="service-grid">
+          <article class="service">
+            <h3>Встреча в аэропорту Томска</h3>
+            <p>Сообщите номер рейса, адрес назначения и сколько у вас багажа. Подберём машину и согласуем место встречи.</p>
+          </article>
+          <article class="service">
+            <h3>Трансфер на мероприятие</h3>
+            <p>Расскажите, когда подать машину и по каким адресам ехать. Можно согласовать обратную поездку.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
       <div class="section-heading">
         <h2 id="fleet-title">Автопарк</h2>
         <div class="filters" id="filters" role="group" aria-label="Класс автомобиля" hidden></div>
       </div>
-      <p class="catalog-status" id="catalog-status" role="status">Загружаем автопарк…</p>
-      <div class="cars" id="cars"></div>
-      <noscript><p>Для просмотра автопарка включите JavaScript.</p></noscript>
+      <div class="cars" id="cars">{{catalogCards}}</div>
     </section>
 
-    <section class="offer wrap" aria-labelledby="offer-title">
-      <div class="offer-amount" aria-hidden="true">−10<span>%</span></div>
-      <div class="offer-copy">
-        <h2 id="offer-title">Бонус на первую аренду</h2>
-        <p>При обращении скажите, что арендуете у нас впервые. Снизим стоимость аренды на 10%. Залог рассчитывается отдельно.</p>
-      </div>
-      <a class="button offer-button" href="#contact">Уточнить условия</a>
-    </section>
-
-    <section class="rental" id="rental" aria-labelledby="rental-title">
-      <div class="wrap rental-inner">
-        <h2 id="rental-title">Как арендовать</h2>
-        <ol class="steps">
-          <li><h3>Выберите машину и даты</h3><p>Посмотрите автопарк и решите, на сколько часов или суток нужна машина.</p></li>
-          <li><h3>Подтвердите условия</h3><p>Позвоните нам. Проверим, свободна ли машина, и согласуем стоимость, залог и время выдачи.</p></li>
-          <li><h3>Получите ключи</h3><p>Возьмите паспорт и водительское удостоверение. При выдаче осмотрим машину вместе и подпишем договор.</p></li>
+    <section class="ride" aria-labelledby="ride-title">
+      <div class="wrap ride-inner">
+        <h2 id="ride-title">Как заказать поездку</h2>
+        <ol class="steps" role="list">
+          <li><h3>Свяжитесь с нами</h3><p>Позвоните или напишите в Telegram. Назовите дату, время и маршрут.</p></li>
+          <li><h3>Согласуйте условия</h3><p>Подберём автомобиль по количеству пассажиров и назовём стоимость до поездки.</p></li>
+          <li><h3>Встретьтесь с водителем</h3><p>Заранее договоримся о месте и времени подачи автомобиля.</p></li>
         </ol>
-        <div class="agreement" aria-labelledby="agreement-title">
-          <h3 id="agreement-title">Что будет в договоре</h3>
-          <p>В договоре фиксируем автомобиль, срок аренды, стоимость и залог, если он предусмотрен. До выезда согласуем пробег, правила пользования и возврата, а состояние машины отметим при передаче.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="values wrap" aria-labelledby="values-title">
-      <div><p class="eyebrow">Об AWA</p><h2 id="values-title">Детали решаем до поездки</h2></div>
-      <dl class="value-list">
-        <div><dt>Подбор под ваши планы</dt><dd>Подскажем, какой автомобиль подойдёт для делового маршрута или поездки вдвоём.</dd></div>
-        <div><dt>Согласованная стоимость</dt><dd>Назовём цену на весь срок и объясним условия залога до встречи.</dd></div>
-        <div><dt>Выдача по договорённости</dt><dd>Заранее согласуем место и время, чтобы вы могли спланировать день.</dd></div>
-      </dl>
-    </section>
-
-    <section class="reviews wrap" id="reviews" aria-labelledby="reviews-title">
-      <div class="reviews-heading">
-        <h2 id="reviews-title">Отзывы</h2>
-        <p>Демонстрационные отзывы с вымышленными именами</p>
-      </div>
-      <div class="review-panel">
-        <div class="review-timeline" hidden>
-          <div class="review-progress" aria-hidden="true"></div>
-          <button type="button" class="review-icon review-toggle" data-review-toggle aria-controls="review-slides" aria-label="Приостановить автопрокрутку"></button>
-        </div>
-        <div class="review-carousel">
-          <button type="button" class="review-icon review-arrow review-arrow-prev" data-review-step="-1" aria-controls="review-slides" aria-label="Предыдущий отзыв" hidden></button>
-          <div class="review-slides" id="review-slides" aria-live="off">
-            <figure class="review-slide">
-              <blockquote>«Брал BMW M5 на день с несколькими встречами в городе. Заранее обсудили сумму и время выдачи. Ключи получил в оговорённое время».</blockquote>
-              <figcaption><strong>Иван Иванов</strong>BMW M5 · Деловая поездка</figcaption>
-            </figure>
-            <figure class="review-slide" aria-hidden="true">
-              <blockquote>«Выбрали Jaguar на годовщину. Сотрудник объяснил условия и показал машину при выдаче. Успели прокатиться по городу и встретить закат за рулём».</blockquote>
-              <figcaption><strong>Анна Смирнова</strong>Jaguar F-Type R · Поездка вдвоём</figcaption>
-            </figure>
-            <figure class="review-slide" aria-hidden="true">
-              <blockquote>«На выходные нужен был автомобиль за город. Остановились на Porsche. В день возврата позвонили и уточнили, куда удобнее подъехать».</blockquote>
-              <figcaption><strong>Алексей Волков</strong>Porsche Macan GTS · Выходные за городом</figcaption>
-            </figure>
-          </div>
-          <button type="button" class="review-icon review-arrow review-arrow-next" data-review-step="1" aria-controls="review-slides" aria-label="Следующий отзыв" hidden></button>
-        </div>
       </div>
     </section>
 
@@ -124,37 +85,27 @@
       <h2 id="faq-title">Частые вопросы</h2>
       <div class="faq-items">
         <details>
-          <summary>Какие документы взять с собой?</summary>
-          <p>Возьмите паспорт и действующее водительское удостоверение. Требования к возрасту и стажу уточните по телефону для выбранной модели.</p>
+          <summary>Как узнать стоимость?</summary>
+          <p>Цена зависит от маршрута, времени и выбранного автомобиля. Сообщите детали поездки по телефону или в Telegram.</p>
         </details>
         <details>
-          <summary>Можно взять машину на несколько часов?</summary>
-          <p>Позвоните, чтобы узнать минимальный срок для выбранной машины и стоимость на нужное время.</p>
+          <summary>Что делать, если рейс задерживается?</summary>
+          <p>Сообщите нам об изменении времени прилёта. Уточним, когда и где вас встретить.</p>
         </details>
         <details>
-          <summary>Нужен ли залог?</summary>
-          <p>Это зависит от автомобиля и условий аренды. Сумму и порядок возврата залога согласуем заранее и зафиксируем в договоре.</p>
-        </details>
-        <details>
-          <summary>Как получить скидку 10%?</summary>
-          <p>При первом звонке скажите, что это ваша первая аренда. Рассчитаем стоимость поездки со скидкой. На залог она не распространяется.</p>
-        </details>
-        <details>
-          <summary>Можно ли продлить аренду?</summary>
-          <p>Позвоните до окончания срока. Уточним доступность автомобиля и согласуем новое время возврата и стоимость продления.</p>
+          <summary>Можно ли заехать по нескольким адресам?</summary>
+          <p>Перечислите нужные остановки при заказе. Учтём их при согласовании маршрута и стоимости.</p>
         </details>
       </div>
     </section>
 
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title" {{contactsHidden}}>
       <div><p class="eyebrow">Контакты</p><h2 id="contact-title">Обсудим поездку</h2></div>
       <div class="contact-details">
-        <p class="contact-hours">Ежедневно с <time datetime="10:00">10:00</time> до <time datetime="00:00">00:00</time></p>
-        <p>Назовите модель и даты. Уточним доступность и согласуем детали выдачи.</p>
+        <p>Сообщите дату, маршрут и количество пассажиров.</p>
         <div class="contact-actions">
-          <a class="button button-outline" href="{{phoneHref}}">{{phoneLabel}}</a>
-          <a class="button button-outline" href="{{telegramHref}}">Telegram</a>
-          <a class="button button-outline" href="{{whatsappHref}}">WhatsApp</a>
+          <a class="button button-accent" href="{{telegramHref}}" {{telegramHidden}}>Написать в Telegram</a>
+          <a class="button button-outline" href="{{phoneHref}}" {{phoneHidden}}>{{phoneLabel}}</a>
         </div>
       </div>
     </section>
@@ -162,53 +113,18 @@
 
   <footer class="footer"><div class="wrap">
     <a class="brand" href="./" aria-label="AWA — главная"><span class="brand-mark" aria-hidden="true"></span>AWA</a>
-    <div class="footer-contacts">
-      <a href="{{phoneHref}}">{{phoneLabel}}</a>
-      <a href="{{telegramHref}}">Telegram</a>
-      <a href="{{whatsappHref}}">WhatsApp</a>
+    <div class="footer-contacts" {{contactsHidden}}>
+      <a href="{{phoneHref}}" {{phoneHidden}}>{{phoneLabel}}</a>
+      <a href="{{telegramHref}}" {{telegramHidden}}>Telegram</a>
     </div>
   </div></footer>
 
-  <nav class="quick-contact" aria-label="Быстрая связь">
+  <nav class="quick-contact" aria-label="Быстрая связь" {{contactsHidden}}>
     <div class="quick-contact-inner wrap">
-      <a class="button button-outline" href="{{phoneHref}}">Позвонить</a>
-      <button class="button button-accent" type="button" data-request-open>Оставить заявку</button>
+      <a class="button button-outline" href="{{phoneHref}}" {{phoneHidden}}>Позвонить</a>
+      <a class="button button-accent" href="{{telegramHref}}" {{telegramHidden}}>Написать в Telegram</a>
     </div>
   </nav>
 
-  <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title">
-    <div class="request-panel">
-      <form method="dialog" class="request-close">
-        <button type="submit" aria-label="Закрыть">×</button>
-      </form>
-      <h2 id="request-title">Оставить заявку</h2>
-      <form class="field-stack request-form" action="./api/requests" method="post" {{requestFormHidden}}>
-        <p>Оставьте контакты, и мы свяжемся с вами.</p>
-        <label>Имя<input name="name" autocomplete="given-name" maxlength="80" required></label>
-        <label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="30" required></label>
-        <p class="request-feedback" role="alert" hidden></p>
-        <button class="button button-accent" type="submit">Отправить заявку</button>
-      </form>
-      <div class="field-stack" {{requestContactsHidden}}>
-        <p>Свяжитесь с нами удобным способом.</p>
-        <div class="contact-actions">
-          <a class="button button-outline" href="{{phoneHref}}">Позвонить</a>
-          <a class="button button-outline" href="{{telegramHref}}">Telegram</a>
-          <a class="button button-outline" href="{{whatsappHref}}">WhatsApp</a>
-        </div>
-      </div>
-      <p class="request-success" tabindex="-1" hidden>Заявка отправлена. Мы свяжемся с вами по указанному номеру.</p>
-    </div>
-  </dialog>
-
-  <template id="car-card">
-    <article class="car">
-      <div class="car-image"><img loading="lazy" decoding="async" alt=""></div>
-      <div class="car-body">
-        <h3></h3>
-        <p class="car-price"><strong></strong><span></span></p>
-      </div>
-    </article>
-  </template>
 </body>
 </html>
