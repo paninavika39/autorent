@@ -51,8 +51,9 @@ export function searchFiles(siteUrl) {
   return files;
 }
 
-const pageTitle = "Трансфер с водителем в Томске — AWA";
-const pageDescription = "AWA — трансфер с водителем в Томске. Встреча в аэропорту и поездки на свадьбы, деловые события и другие мероприятия. Заказ по телефону или в Telegram.";
+const serviceName = "Автомобиль с водителем в Томске";
+const pageTitle = `${serviceName} — AWA`;
+const pageDescription = "AWA предоставляет авто с водителем в Томске для свадеб и мероприятий. Встречаем в аэропорту и отвозим по нужному адресу. Заказ по телефону и в Telegram.";
 
 function renderSeo(siteUrl, phone, telegramHref) {
   const organization = { "@type": "Organization", name: "AWA" };
@@ -62,9 +63,9 @@ function renderSeo(siteUrl, phone, telegramHref) {
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Трансфер с водителем в Томске",
+    name: serviceName,
     description: pageDescription,
-    serviceType: ["Трансфер в аэропорт", "Автомобиль с водителем для мероприятий"],
+    serviceType: ["Автомобиль с водителем на свадьбу", "Трансфер из аэропорта", "Поездки на мероприятия с водителем"],
     areaServed: { "@type": "City", name: "Томск" },
     provider: organization,
   };
