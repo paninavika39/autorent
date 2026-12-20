@@ -51,9 +51,9 @@ export function searchFiles(siteUrl) {
   return files;
 }
 
-const serviceName = "Автомобиль с водителем в Томске";
+const serviceName = "Аренда авто с водителем в Томске";
 const pageTitle = `${serviceName} — AWA`;
-const pageDescription = "AWA предоставляет авто с водителем в Томске для свадеб и мероприятий. Встречаем в аэропорту и отвозим по нужному адресу. Заказ по телефону и в Telegram.";
+const pageDescription = "Аренда авто с водителем в Томске для свадеб и мероприятий. Встречаем в аэропорту и отвозим по согласованному маршруту. Заказ по телефону и в Telegram.";
 
 function renderSeo(siteUrl, phone, telegramHref) {
   const organization = { "@type": "Organization", name: "AWA" };

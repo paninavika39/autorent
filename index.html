@@ -8,7 +8,7 @@
   <title>{{pageTitle}}</title>
   {{seoHead}}
   <link rel="preload" href="./static/img/city-drive.webp" as="image">
-  <link rel="stylesheet" href="./static/css/site.css?v=6">
+  <link rel="stylesheet" href="./static/css/site.css?v=7">
   <script type="module" src="./static/js/site.js?v=4"></script>
 </head>
 <body>
@@ -37,8 +37,8 @@
       <button class="hero-lights-trigger" type="button" aria-label="Подмигнуть фарами"></button>
       <div class="hero-inner wrap">
         <p class="eyebrow"><span aria-hidden="true"></span> Свадьбы, аэропорт и мероприятия</p>
-        <h1 id="hero-title">Автомобиль<br>с водителем <span class="hero-city">в Томске.</span></h1>
-        <p class="hero-description">Подадим машину на свадьбу, встретим в аэропорту или отвезём на мероприятие. Маршрут, время и стоимость согласуем заранее.</p>
+        <h1 id="hero-title">Аренда авто<br>с водителем <span class="hero-city">в Томске.</span></h1>
+        <p class="hero-description">Подадим машину на свадьбу, встретим в аэропорту Томска или отвезём на мероприятие. Согласуем маршрут, время подачи и стоимость заранее.</p>
         <div class="hero-actions">
           <a class="button button-accent" href="{{telegramHref}}" {{telegramHidden}}>Написать в Telegram</a>
           <a class="button button-outline" href="#fleet">Смотреть автопарк</a>
@@ -51,12 +51,12 @@
         <h2 id="services-title">Куда поедем</h2>
         <div class="service-grid">
           <article class="service">
-            <h3>Автомобиль на свадьбу</h3>
-            <p>Согласуем подачу машины и маршрут в ЗАГС, на фотосессию и к месту банкета.</p>
+            <h3>Авто с водителем на свадьбу</h3>
+            <p>Согласуем время подачи и маршрут свадебного дня, включая поездки в ЗАГС, на фотосессию и к месту банкета.</p>
           </article>
           <article class="service">
             <h3>Встреча в аэропорту</h3>
-            <p>Встретим в аэропорту Томска и отвезём по вашему адресу. При заказе сообщите номер рейса и сколько у вас багажа.</p>
+            <p>Водитель встретит вас в аэропорту Томска и отвезёт по нужному адресу. При заказе укажите номер рейса и количество багажа.</p>
           </article>
           <article class="service">
             <h3>Поездки на мероприятия</h3>
@@ -76,11 +76,11 @@
 
     <section class="ride" aria-labelledby="ride-title">
       <div class="wrap ride-inner">
-        <h2 id="ride-title">Как заказать поездку</h2>
+        <h2 id="ride-title">Как арендовать авто с водителем</h2>
         <ol class="steps" role="list">
-          <li><h3>Свяжитесь с нами</h3><p>Позвоните или напишите в Telegram. Назовите дату, время и маршрут.</p></li>
-          <li><h3>Согласуйте условия</h3><p>Подберём автомобиль по количеству пассажиров и назовём стоимость до поездки.</p></li>
-          <li><h3>Встретьтесь с водителем</h3><p>Заранее договоримся о месте и времени подачи автомобиля.</p></li>
+          <li><h3>Расскажите о поездке</h3><p>Позвоните или напишите в Telegram. Назовите дату, время, адреса и количество пассажиров.</p></li>
+          <li><h3>Согласуйте условия</h3><p>Проверим, свободна ли выбранная машина, и заранее согласуем стоимость аренды.</p></li>
+          <li><h3>Встретьтесь с водителем</h3><p>Водитель подаст автомобиль в согласованное место к назначенному времени.</p></li>
         </ol>
       </div>
     </section>
@@ -89,8 +89,8 @@
       <h2 id="faq-title">Частые вопросы</h2>
       <div class="faq-items">
         <details>
-          <summary>Сколько стоит автомобиль с водителем?</summary>
-          <p>Цена зависит от маршрута, времени и выбранного автомобиля. Сообщите детали поездки по телефону или в Telegram.</p>
+          <summary>Сколько стоит аренда авто с водителем?</summary>
+          <p>Стоимость зависит от маршрута, продолжительности поездки и выбранного автомобиля. Сообщите детали по телефону или в Telegram.</p>
         </details>
         <details>
           <summary>Что делать, если рейс задерживается?</summary>
@@ -99,6 +99,10 @@
         <details>
           <summary>Можно ли заехать по нескольким адресам?</summary>
           <p>Перечислите нужные остановки при заказе. Учтём их при согласовании маршрута и стоимости.</p>
+        </details>
+        <details {{telegramHidden}}>
+          <summary>Как оставить отзыв о поездке?</summary>
+          <p><a href="{{telegramHref}}">Напишите нам в Telegram</a> и расскажите, как прошла поездка с водителем.</p>
         </details>
       </div>
     </section>

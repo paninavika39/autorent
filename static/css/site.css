@@ -256,6 +256,7 @@ h2 { font-size: clamp(2.75rem, 5.7vw, 5.35rem); letter-spacing: -.035em; line-he
 .faq summary::after { content: "+" / ""; flex: 0 0 1rem; font-size: 1.3rem; font-weight: 600; line-height: 1; }
 .faq details[open] summary::after { content: "−" / ""; }
 .faq details p { padding-bottom: 1rem; max-width: 60ch; color: var(--muted); line-height: 1.6; }
+.faq details a { color: var(--metal-highlight); text-decoration: underline; text-underline-offset: .22em; }
 .contact { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1.5rem; padding-block: clamp(3.5rem, 7vw, 6rem); }
 .contact h2 { margin-top: .5rem; }
 .contact-details { justify-self: end; max-width: 27rem; }

@@ -25,12 +25,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/configure-pages@v5
+        id: pages
       - name: Build site
         run: npm run build -- --require-contacts
         env:
-          RENTAL_PHONE: ${{ vars.RENTAL_PHONE }}
-          RENTAL_TELEGRAM: ${{ vars.RENTAL_TELEGRAM }}
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+          RENTAL_PHONE: ${{ vars.RENTAL_PHONE || '+7 (913) 804-87-92' }}
+          RENTAL_TELEGRAM: ${{ vars.RENTAL_TELEGRAM || '@AlxAndrLive' }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
