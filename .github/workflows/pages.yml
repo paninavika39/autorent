@@ -30,8 +30,8 @@ jobs:
       - name: Build site
         run: npm run build -- --require-contacts
         env:
-          RENTAL_PHONE: ${{ vars.RENTAL_PHONE || '+7 (913) 804-87-92' }}
-          RENTAL_TELEGRAM: ${{ vars.RENTAL_TELEGRAM || '@AlxAndrLive' }}
+          RENTAL_PHONE: ${{ (vars.RENTAL_PHONE != '8 800 000 00 00' && vars.RENTAL_PHONE) || '+7 (913) 804-87-92' }}
+          RENTAL_TELEGRAM: ${{ (vars.RENTAL_TELEGRAM != 'username' && vars.RENTAL_TELEGRAM) || '@AlxAndrLive' }}
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
